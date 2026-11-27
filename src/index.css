@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+:root {
+  --vizen-bg-primary: #060606 !important;
+  --vizen-bg-secondary: #0E0E10 !important;
+  --vizen-bg-card: #121215 !important;
+  --vizen-text-primary: #F8F8FA !important;
+  --vizen-text-secondary: #8E8E93 !important;
+  --vizen-accent-red: #E81C24 !important;
+  --vizen-accent-amber: #FF7A00 !important;
+  --vizen-border: #1F1F24 !important;
+}
+
+* {
+  box-sizing: border-box !important;
+}
+
+html {
+  scroll-behavior: smooth !important;
+  background-color: #060606 !important;
+  color: #F8F8FA !important;
+}
+
+body.vizen-body {
+  margin: 0 !important;
+  padding: 0 !important;
+  background-color: #060606 !important;
+  color: #F8F8FA !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+  overflow-x: hidden !important;
+}
+
+.vizen-heading {
+  font-family: 'Space Grotesk', sans-serif !important;
+  letter-spacing: -0.03em !important;
+}
+
+.vizen-mono {
+  font-family: 'JetBrains Mono', monospace !important;
+}
+
+/* Header Brand Logo Container - Strictly constrained to max-width: 160px !important as requested */
+.vizen-logo-wrapper {
+  max-width: 160px !important;
+  width: 100% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+}
+
+.vizen-logo-emblem {
+  width: 42px !important;
+  height: 42px !important;
+  flex-shrink: 0 !important;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.vizen-logo-wrapper:hover .vizen-logo-emblem {
+  transform: rotate(22deg) scale(1.06) !important;
+}
+
+/* Main Layout Container */
+.vizen-container {
+  max-width: 1280px !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 24px !important;
+  padding-right: 24px !important;
+}
+
+@media (min-width: 768px) {
+  .vizen-container {
+    padding-left: 40px !important;
+    padding-right: 40px !important;
+  }
+}
+
+/* Glass & Minimalist Surface Cards */
+.vizen-surface-card {
+  background-color: #0E0E10 !important;
+  border: 1px solid #1F1F24 !important;
+  border-radius: 16px !important;
+  transition: border-color 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease !important;
+}
+
+.vizen-surface-card:hover {
+  border-color: rgba(232, 28, 36, 0.38) !important;
+}
+
+.vizen-surface-card-amber:hover {
+  border-color: rgba(255, 122, 0, 0.42) !important;
+}
+
+/* Interactive Buttons */
+.vizen-btn-primary {
+  background-color: #E81C24 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #FF3B42 !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  box-shadow: 0 8px 28px -6px rgba(232, 28, 36, 0.45) !important;
+  cursor: pointer !important;
+}
+
+.vizen-btn-primary:hover {
+  background-color: #F5232B !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 12px 34px -4px rgba(232, 28, 36, 0.65) !important;
+}
+
+.vizen-btn-amber {
+  background-color: #FF7A00 !important;
+  color: #060606 !important;
+  border: 1px solid #FF9838 !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  box-shadow: 0 8px 28px -6px rgba(255, 122, 0, 0.4) !important;
+  cursor: pointer !important;
+}
+
+.vizen-btn-amber:hover {
+  background-color: #FF8C1A !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 12px 34px -4px rgba(255, 122, 0, 0.6) !important;
+}
+
+.vizen-btn-secondary {
+  background-color: #121215 !important;
+  color: #F8F8FA !important;
+  border: 1px solid #26262E !important;
+  border-radius: 12px !important;
+  font-weight: 500 !important;
+  transition: all 0.25s ease !important;
+  cursor: pointer !important;
+}
+
+.vizen-btn-secondary:hover {
+  border-color: #52525E !important;
+  background-color: #18181D !important;
+}
+
+/* Compact 3D Stage in Purchase Section ONLY */
+.vizen-3d-stage {
+  height: 320px !important;
+  max-height: 320px !important;
+  width: 100% !important;
+  background: radial-gradient(circle at 50% 50%, rgba(28, 28, 34, 0.85) 0%, #09090B 75%) !important;
+  border: 1px solid #1F1F24 !important;
+  border-radius: 16px !important;
+  position: relative !important;
+  overflow: hidden !important;
+  cursor: grab !important;
+}
+
+.vizen-3d-stage:active {
+  cursor: grabbing !important;
+}
+
+/* Subtle Pulse & Alive Micro-Animations */
+@keyframes vizenPulseGlow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.04);
+  }
+}
+
+.vizen-glow-orb {
+  animation: vizenPulseGlow 5s ease-in-out infinite !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px !important;
+  height: 6px !important;
+}
+::-webkit-scrollbar-track {
+  background: #060606 !important;
+}
+::-webkit-scrollbar-thumb {
+  background: #232329 !important;
+  border-radius: 9999px !important;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E81C24 !important;
+}
